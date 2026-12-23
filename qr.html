@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR-код — ИИ в веб-разработке</title>
+<meta name="description" content="QR-код на интерактивный гид «ИИ в веб-разработке». Сохраните страницу в закладки на телефоне, чтобы показать QR-код в любой момент.">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('assets/fonts/unbounded-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('assets/fonts/unbounded-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Onest';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/onest-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'Onest';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/onest-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  :root {
+    --bg: #090B0F;
+    --card: #12161E;
+    --border: #283140;
+    --lime: #C9F24D;
+    --coral: #FF7B5A;
+    --text: #F5F7FA;
+    --muted: #9AA3B2;
+    --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Onest', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px 36px;
+    background:
+      radial-gradient(60% 46% at 88% 4%, rgba(201, 242, 77, .16), transparent 70%),
+      radial-gradient(48% 40% at 4% 96%, rgba(255, 123, 90, .13), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .brand {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: #090B0F;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .02em;
+    text-decoration: none;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #090B0F;
+    color: var(--lime);
+  }
+  .brand-mark svg { width: 15px; height: 15px; }
+  .brand span:last-child span { color: rgba(9, 11, 15, .45); }
+  .qr-card {
+    display: block;
+    width: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(201, 242, 77, .06);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .qr-card:hover { transform: translateY(-3px); box-shadow: 0 38px 90px rgba(0, 0, 0, .6), 0 0 50px rgba(201, 242, 77, .14); }
+  .qr-card img { display: block; width: 100%; height: auto; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: #3B4759; }
+  .btn--lime { background: var(--lime); border-color: var(--lime); color: #090B0F; }
+  .btn--lime:hover { background: #D6F86A; border-color: #D6F86A; }
+  .btn:focus-visible, .brand:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .hint { margin: 2px 0 0; max-width: 360px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .hint b { color: var(--text); font-weight: 600; }
+  .back { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 1px dashed rgba(154, 163, 178, .4); padding-bottom: 1px; }
+  .back:hover { color: var(--lime); border-color: var(--lime); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="brand" href="./" aria-label="ИИ / веб — на главную">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c.7 5.2 4.3 8.8 9.5 9.5v1.4c-5.2.7-8.8 4.3-9.5 9.5h-1.4c-.7-5.2-4.3-8.8-9.5-9.5v-1.4c5.2-.7 8.8-4.3 9.5-9.5h1.4Z"/></svg>
+    </span>
+    <span>ии<span>/</span>веб</span>
+  </a>
+
+  <a class="qr-card" href="qr-code.png" target="_blank" rel="noopener" aria-label="Открыть QR-код в полном размере">
+    <img src="qr-code.png" width="1200" height="1400" alt="QR-код на интерактивный гид «ИИ в веб-разработке»">
+  </a>
+
+  <div class="actions">
+    <a class="btn btn--lime" href="./">Открыть сайт</a>
+    <a class="btn" href="qr-code.png" download="qr-ai-webdev.png">Скачать PNG</a>
+  </div>
+
+  <p class="hint"><b>Сохраните эту страницу в закладки на телефоне</b> — QR-код всегда будет под рукой, даже без компьютера.</p>
+  <a class="back" href="./">← Вернуться на сайт</a>
+</main>
+</body>
+</html>

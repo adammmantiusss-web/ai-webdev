@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шпаргалка: ИИ в веб-разработке — главное на одной странице</title>
+  <meta name="description" content="Компактная шпаргалка: формула промпта, приёмы, чек-лист, кодекс работы с ИИ и карта этапов веб-разработки. Можно распечатать или сохранить в PDF.">
+  <meta name="theme-color" content="#090B0F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aiweb-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---------- Страница-шпаргалка ---------- */
+    .sheet-page { padding: 28px 0 64px; }
+    .sheet-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .sheet-topbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .sheet-actions-mobile { display: none; }
+    .sheet-hero { margin-bottom: 22px; }
+    .sheet-hero .section-title { margin-top: 12px; max-width: 760px; }
+    .sheet-hero .section-lead { margin-top: 14px; max-width: 640px; justify-self: start; font-size: 15px; }
+
+    .sheet { display: flex; flex-direction: column; gap: 14px; }
+    .sheet-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; align-items: stretch; }
+    .sheet-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sheet-card {
+      position: relative;
+      min-width: 0;
+      padding: 22px 24px 24px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .sheet-card--dark {
+      background: #0B0F15;
+      color: #E8ECF2;
+      border-color: rgba(255, 255, 255, .09);
+    }
+    .sheet-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sheet-card-head .sheet-ico {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .sheet-card--dark .sheet-ico { background: rgba(201, 242, 77, .13); color: #C9F24D; }
+    .sheet-ico .icon { width: 18px; height: 18px; }
+    .sheet-card-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+    .sheet-card-head small {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .sheet-card--dark .sheet-card-head small { color: #8A95A6; }
+    .sheet-card-head .sheet-num {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Формула */
+    .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 16px; }
+    .formula-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .formula-step b { color: var(--accent-text); font-weight: 700; }
+    .formula-arrow { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+
+    .template-box {
+      position: relative;
+      border-radius: 16px;
+      background: #0B0F15;
+      border: 1px solid rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+    .template-box pre {
+      margin: 0;
+      padding: 46px 16px 15px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.72;
+      color: #DCE2EB;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .template-box .t-kw { color: #C9F24D; font-weight: 600; }
+    .template-box .t-com { color: #6B7687; }
+    .template-box .t-var { color: #C6A6FF; }
+    .template-copy {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(11, 15, 21, .82);
+      color: #F4F1E8;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .template-copy .icon { width: 13px; height: 13px; }
+    .template-copy:hover, .template-copy.is-copied { background: #C9F24D; border-color: #C9F24D; color: #0B1005; }
+
+    /* Списки-правила */
+    .tips { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .tips li { display: flex; align-items: flex-start; gap: 11px; }
+    .tips li > span {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .tips p { font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+    .tips b { color: var(--text); font-weight: 650; }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; line-height: 1.52; color: var(--text-muted); }
+    .check-list .icon { width: 16px; height: 16px; margin-top: 2px; color: var(--accent-text); stroke-width: 2.2; }
+    .check-list b { color: var(--text); font-weight: 650; }
+    .check-list--danger .icon { color: var(--coral-text); }
+
+    .rule-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .rule {
+      min-width: 0;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+    }
+    .rule span { display: block; margin-bottom: 5px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; color: var(--accent-text); }
+    .rule p { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+    .rule b { display: block; margin-bottom: 2px; color: var(--text); font-weight: 650; }
+
+    /* Таблица этапов */
+    .stage-table { width: 100%; border-collapse: collapse; }
+    .stage-table th, .stage-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+    .stage-table th {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .stage-table tr:last-child td { border-bottom: 0; }
+    .stage-table td:first-child { font-weight: 650; color: var(--text); white-space: nowrap; }
+    .stage-table td:nth-child(2) { color: var(--text); }
+    .stage-table td:last-child { color: var(--text-muted); }
+    .stage-table td:first-child span { display: inline-block; margin-right: 7px; font-family: var(--font-mono); font-size: 9.5px; color: var(--accent-text); }
+    .table-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+
+    .sheet-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .sheet-foot a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    .sheet-foot a:hover { color: var(--accent-text); }
+
+    @media (max-width: 960px) {
+      .sheet-row, .sheet-row--3 { grid-template-columns: 1fr; }
+      .rule-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .sheet-page { padding-top: 14px; }
+      .sheet-topbar-actions .btn--print { display: none; }
+      .sheet-actions-mobile { display: flex; margin-top: 16px; }
+      .sheet-hero .btn--print { display: inline-flex; }
+      .sheet-card { padding: 18px; border-radius: 20px; }
+      .formula-arrow { display: none; }
+      .rule-strip { grid-template-columns: 1fr; }
+    }
+
+    /* Печать / сохранение в PDF */
+    @page { size: A4; margin: 9mm; }
+    @media print {
+      :root, [data-theme="light"] {
+        --bg: #fff; --bg-soft: #fff; --surface: #fff; --surface-2: #f4f4ef;
+        --text: #0D1117; --text-muted: #444c58; --line: #d9d9d2; --line-strong: #b9b9b0;
+        --accent-text: #3f5900; --accent-soft: #eef6d4;
+        --coral-text: #B23F22; --blue-text: #2C50B4; --violet-text: #6034C0;
+      }
+      html, body { background: #fff !important; color: #0D1117 !important; }
+      .sheet-page { padding: 0 !important; }
+      .container { max-width: none; padding: 0 !important; }
+      .no-print, .skip-link, .toast, .to-top { display: none !important; }
+      .sheet-topbar { margin-bottom: 8px; }
+      .sheet-hero { margin-bottom: 6px; }
+      .sheet-hero .section-title { margin-top: 0; font-size: 22px; }
+      .sheet-hero .section-lead { display: none; }
+      .sheet { gap: 6px; }
+      .sheet-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 6px; }
+      .sheet-card, .sheet-card--dark {
+        background: #fff !important;
+        color: #0D1117 !important;
+        border: 1px solid #cfcfc7 !important;
+        border-radius: 10px !important;
+        padding: 8px 10px 9px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .sheet-card-head { margin-bottom: 6px; gap: 6px; }
+      .sheet-card-head .sheet-ico { width: 23px; height: 23px; border-radius: 7px; }
+      .sheet-ico .icon { width: 13px; height: 13px; }
+      .sheet-card-head h2 { font-size: 11.5px; }
+      .sheet-card-head small { font-size: 6.6px; margin-top: 1px; }
+      .sheet-card-head .sheet-num { font-size: 7pt; }
+      .sheet-card--dark .sheet-card-head small { color: #555d68; }
+      .sheet-card--dark .sheet-ico { background: #eef6d4 !important; color: #3f5900 !important; }
+      .template-box { background: #f7f7f2 !important; border: 1px solid #d9d9d2 !important; border-radius: 8px; }
+      .template-box pre { padding: 7px 9px !important; font-size: 7.8pt; line-height: 1.4; color: #1b2029 !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .template-box .t-kw { color: #3f5900 !important; }
+      .template-box .t-com { color: #6a7280 !important; }
+      .template-box .t-var { color: #4a2a8a !important; }
+      .template-copy { display: none !important; }
+      .formula { margin-bottom: 7px; gap: 3px; }
+      .formula-step { padding: 3px 6px; font-size: 6.6pt; border-radius: 5px; background: #f2f2ec; }
+      .formula-step b { color: #3f5900; }
+      .formula-arrow { font-size: 7.5pt; }
+      .tips { gap: 4px; }
+      .tips li { gap: 6px; }
+      .tips li > span { width: 15px; height: 15px; border-radius: 4px; font-size: 6.6pt; background: #eef6d4; color: #3f5900; }
+      .tips p, .check-list li, .rule p { font-size: 7.75pt; line-height: 1.34; }
+      .check-list { gap: 4px; }
+      .check-list li { gap: 5px; }
+      .check-list .icon { width: 11px; height: 11px; margin-top: 2px; color: #3f5900 !important; }
+      .check-list--danger .icon { color: #B23F22 !important; }
+      .rule-strip { gap: 5px; }
+      .rule { padding: 6px 7px; border-radius: 8px; background: #f7f7f2; }
+      .rule span { font-size: 6.6pt; margin-bottom: 1px; color: #3f5900; }
+      .stage-table th, .stage-table td { padding: 4px 5px; font-size: 7.9pt; line-height: 1.34; }
+      .stage-table th { font-size: 6.4pt; }
+      .stage-table td:first-child span { font-size: 6.6pt; margin-right: 4px; }
+      .stage-table { break-inside: avoid; }
+      .sheet-foot { margin-top: 4px; padding-top: 4px; font-size: 7pt; }
+      .sheet-hero .section-kicker { display: none; }
+      .sheet-foot a { border: 0; }
+      .print-only { display: block !important; }
+      a { text-decoration: none; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sheetMain">Перейти к содержанию</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.5c.9 6 3.6 8.7 9.6 9.6-6 .9-8.7 3.6-9.6 9.6-.9-6-3.6-8.7-9.6-9.6 6-.9 8.7-3.6 9.6-9.6Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.1 7 9.7 4-1.6 7-5.1 7-9.7V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5M12 17h7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  </svg>
+
+  <main class="sheet-page" id="sheetMain">
+    <div class="container">
+      <div class="sheet-topbar no-print">
+        <a class="brand" href="index.html" aria-label="ИИ / веб — на главную">
+          <span class="brand-mark"><svg class="icon-fill" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+          <span class="brand-text">ии<span>/</span>веб</span>
+        </a>
+        <div class="sheet-topbar-actions">
+          <button class="icon-btn" id="sheetTheme" type="button" aria-label="Переключить тему" title="Сменить тему">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          </button>
+          <a class="btn btn--ghost btn--small" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> К гиду</a>
+          <button class="btn btn--primary btn--small btn--print" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg> Печать / PDF</button>
+        </div>
+      </div>
+
+      <header class="sheet-hero">
+        <p class="section-kicker"><span class="kicker-num">PDF</span> Шпаргалка · одна страница</p>
+        <h1 class="section-title">ИИ в веб-разработке: <span class="accent-text">главное</span> на одной странице</h1>
+        <p class="section-lead">Формула сильного промпта, шесть приёмов, чек-лист перед отправкой и карта этапов. Сохраните в PDF или распечатайте и держите под рукой.</p>
+        <div class="sheet-actions-mobile no-print">
+          <button class="btn btn--primary btn--small btn--print" type="button" onclick="window.print()"><svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg> Печать / PDF</button>
+        </div>
+      </header>
+
+      <div class="sheet">
+        <!-- Формула + шаблон -->
+        <div class="sheet-row">
+          <section class="sheet-card">
+            <div class="sheet-card-head">
+              <span class="sheet-ico"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+              <h2>Формула промпта<small>семь блоков, которые дают предсказуемый результат</small></h2>
+              <span class="sheet-num">01</span>
+            </div>
+            <div class="formula" aria-label="Роль, задача, контекст, требования, формат, критерии, чего не делать">
+              <span class="formula-step"><b>1</b> Роль</span><span class="formula-arrow">→</span>
+              <span class="formula-step"><b>2</b> Задача</span><span class="formula-arrow">→</span>
+              <span class="formula-step"><b>3</b> Контекст</span><span class="formula-arrow">→</span>
+              <span class="formula-step"><b>4</b> Требования</span><span class="formula-arrow">→</span>
+              <span class="formula-step"><b>5</b> Формат</span><span class="formula-arrow">→</span>
+              <span class="formula-step"><b>6</b> Критерии</span><span class="formula-arrow">→</span>
+              <span class="formula-step"><b>7</b> Чего не делать</span>
+            </div>
+            <div class="template-box">
+              <button class="template-copy no-print" id="copyTemplate" type="button" aria-label="Скопировать шаблон промпта">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Скопировать шаблон</span>
+              </button>
+              <pre id="templateText"><span class="t-kw">РОЛЬ</span> — Ты senior frontend-разработчик. Пишешь семантический код и думаешь о доступности.
+<span class="t-kw">ЗАДАЧА</span> — <span class="t-var">[что именно нужно сделать, одним предложением]</span>
+<span class="t-kw">КОНТЕКСТ</span> — <span class="t-var">[продукт, аудитория, стек, ограничения, ссылки на примеры]</span>
+<span class="t-kw">ТРЕБОВАНИЯ</span> — 1) … 2) … 3) … · Сначала краткий план из 3–5 шагов.
+<span class="t-kw">ФОРМАТ ОТВЕТА</span> — <span class="t-var">[код одним блоком / таблица / список / текст до 600 знаков]</span>
+<span class="t-kw">КРИТЕРИИ ПРИЁМКИ</span> — 1) … 2) … 3) …
+<span class="t-kw">ЧЕГО НЕ ДЕЛАТЬ</span> — <span class="t-com">[без новых библиотек, без выдуманных API, без общих слов]</span>
+<span class="t-com">Если вводных не хватает — задай до 3 уточняющих вопросов.</span></pre>
+            </div>
+          </section>
+
+          <section class="sheet-card">
+            <div class="sheet-card-head">
+              <span class="sheet-ico"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+              <h2>Шесть приёмов, которые работают<small>проверено на реальных задачах</small></h2>
+              <span class="sheet-num">02</span>
+            </div>
+            <ol class="tips">
+              <li><span>1</span><p><b>Дайте роль и аудиторию.</b> «Ты QA-инженер, пользователи — новички» задаёт тон и глубину ответа лучше, чем «напиши красиво».</p></li>
+              <li><span>2</span><p><b>Покажите пример.</b> Один образец «как надо» заменяет абзац объяснений: структура, тон и формат считываются сразу.</p></li>
+              <li><span>3</span><p><b>Разбейте большую задачу.</b> Сначала план и структура, потом по шагам — так проще заметить ошибку до того, как она расползлась.</p></li>
+              <li><span>4</span><p><b>Просите варианты и критику.</b> «Дай 3 варианта и скажи, какой лучше» или «найди слабые места в этом плане» — дешёвый способ увидеть слепые зоны.</p></li>
+              <li><span>5</span><p><b>Ограничивайте формат.</b> «Код одним блоком», «таблица из 5 строк», «до 600 знаков» — ответ становится применимым сразу.</p></li>
+              <li><span>6</span><p><b>Итерируйте, а не начинайте заново.</b> «Сделай проще», «добавь крайние случаи», «объясни, почему так» — уточнение экономит время.</p></li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- Чек-лист + безопасность -->
+        <div class="sheet-row">
+          <section class="sheet-card">
+            <div class="sheet-card-head">
+              <span class="sheet-ico"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <h2>Чек-лист перед отправкой<small>тридцать секунд, которые экономят часы</small></h2>
+              <span class="sheet-num">03</span>
+            </div>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><b>Цель ясна.</b> Понятно, что должно получиться на выходе и зачем это нужно.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><b>Контекст на месте.</b> Стек, аудитория, ограничения, примеры — модель не умеет читать мысли.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><b>Формат задан.</b> Вы знаете, как будет выглядеть ответ: код, таблица, список или текст.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><b>Есть критерии приёмки.</b> По чему вы поймёте, что результат хороший.</span></li>
+            </ul>
+          </section>
+
+          <section class="sheet-card">
+            <div class="sheet-card-head">
+              <span class="sheet-ico"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+              <h2>Что нельзя отправлять в ИИ<small>безопасность — зона ответственности человека</small></h2>
+              <span class="sheet-num">04</span>
+            </div>
+            <ul class="check-list check-list--danger">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><b>Секреты:</b> ключи API, токены, пароли, приватные сертификаты.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><b>Персональные данные:</b> базы клиентов, телефоны, адреса, медицинские сведения.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><b>Закрытые документы:</b> договоры, финансы, внутренние планы — без согласования и NDA.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><b>Чужой код и контент:</b> без проверки лицензии и условий использования сервиса.</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Карта этапов -->
+        <section class="sheet-card">
+          <div class="sheet-card-head">
+            <span class="sheet-ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+            <h2>Карта этапов: что можно доверить ИИ<small>и где решение остаётся за человеком</small></h2>
+            <span class="sheet-num">05</span>
+          </div>
+          <div class="table-scroll">
+            <table class="stage-table">
+              <thead>
+                <tr><th>Этап</th><th>ИИ помогает</th><th>Человек отвечает</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span>01</span>Исследование</td>
+                  <td>Собирает рынок и конкурентов, формулирует гипотезы, черновики персон и JTBD.</td>
+                  <td>Проверяет факты, выбирает приоритеты, общается с пользователями.</td>
+                </tr>
+                <tr>
+                  <td><span>02</span>Дизайн</td>
+                  <td>Варианты концепций, структура экранов, тексты, иллюстрации и мудборды.</td>
+                  <td>Вкус, иерархия, доступность, соответствие бренду и сценариям.</td>
+                </tr>
+                <tr>
+                  <td><span>03</span>Разработка</td>
+                  <td>Вёрстка, шаблонный код, рефакторинг, объяснение чужого кода, тесты.</td>
+                  <td>Архитектура, ревью диффов, безопасность, лицензии и зависимости.</td>
+                </tr>
+                <tr>
+                  <td><span>04</span>Тестирование</td>
+                  <td>Тест-кейсы, крайние случаи, подсказки по багам и автотестам.</td>
+                  <td>Запуск проверок, оценка рисков, финальное решение о релизе.</td>
+                </tr>
+                <tr>
+                  <td><span>05</span>Запуск и рост</td>
+                  <td>Черновики текстов, гипотезы для A/B-тестов, разбор метрик и логов.</td>
+                  <td>Решение по данным, этика, юридические формулировки, ответственность.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Кодекс -->
+        <section class="sheet-card sheet-card--dark">
+          <div class="sheet-card-head">
+            <span class="sheet-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+            <h2>Кодекс работы с ИИ<small>четыре правила, которые не стоит нарушать</small></h2>
+            <span class="sheet-num">06</span>
+          </div>
+          <div class="rule-strip">
+            <div class="rule"><span>01</span><p><b>Проверяйте всё.</b> Код, факты, цифры и ссылки: ответ модели — черновик, а не истина.</p></div>
+            <div class="rule"><span>02</span><p><b>Не сливайте секреты.</b> Токены, пароли и персональные данные — только в согласованном контуре.</p></div>
+            <div class="rule"><span>03</span><p><b>Смотрите на лицензии.</b> У сгенерированных кода, текстов и картинок бывают ограничения.</p></div>
+            <div class="rule"><span>04</span><p><b>Решение — за человеком.</b> ИИ предлагает варианты, а отвечает за продукт команда.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="sheet-foot">
+        <p>ИИ / веб — интерактивный гид о том, как ИИ используют в веб-разработке. <span class="no-print"><a href="index.html">Вернуться к гиду</a> · <a href="index.html#lab">Собрать промпт</a></span></p>
+        <p>ИИ может ошибаться — проверяйте код, факты и цифры.</p>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span id="toastText"></span></div>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var toast = document.getElementById('toast');
+      var toastText = document.getElementById('toastText');
+      var toastTimer = null;
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2400);
+      }
+
+      var themeBtn = document.getElementById('sheetTheme');
+      function syncTheme() {
+        if (!themeBtn) return;
+        var light = root.getAttribute('data-theme') === 'light';
+        themeBtn.setAttribute('aria-label', light ? 'Переключить на тёмную тему' : 'Переключить на светлую тему');
+        themeBtn.setAttribute('title', light ? 'Тёмная тема' : 'Светлая тема');
+      }
+      if (themeBtn) {
+        syncTheme();
+        themeBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('aiweb-theme', next); } catch (e) {}
+          syncTheme();
+        });
+      }
+
+      document.querySelectorAll('.btn--print').forEach(function (btn) {
+        if (btn.id === 'printBtn') {
+          btn.addEventListener('click', function () { window.print(); });
+        }
+      });
+
+      var copyBtn = document.getElementById('copyTemplate');
+      var templateText = document.getElementById('templateText');
+      function fallbackCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        area.remove();
+        return ok;
+      }
+      if (copyBtn && templateText) {
+        copyBtn.addEventListener('click', function () {
+          var text = templateText.textContent.trim();
+          var label = copyBtn.querySelector('span');
+          var done = function () {
+            copyBtn.classList.add('is-copied');
+            if (label) label.textContent = 'Скопировано';
+            showToast('Шаблон промпта скопирован');
+            setTimeout(function () {
+              copyBtn.classList.remove('is-copied');
+              if (label) label.textContent = 'Скопировать шаблон';
+            }, 1900);
+          };
+          var fail = function () { showToast('Не удалось скопировать — выделите текст вручную'); };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              fallbackCopy(text) ? done() : fail();
+            });
+          } else {
+            fallbackCopy(text) ? done() : fail();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

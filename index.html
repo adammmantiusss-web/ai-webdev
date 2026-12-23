@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ в веб-разработке — интерактивный гид от идеи до релиза</title>
+  <meta name="description" content="Как искусственный интеллект используют в разработке сайтов: реальные сценарии, пять этапов работы, промпт-лаборатория, 12 инструментов и разбор мифов.">
+  <meta name="theme-color" content="#090B0F">
+  <meta property="og:title" content="ИИ в веб-разработке — интерактивный гид">
+  <meta property="og:description" content="Где нейросети реально помогают в разработке сайтов, а где всё ещё нужен человек. Сценарии, промпты и инструменты.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aiweb-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Иконочный спрайт: все иконки работают офлайн, без внешних библиотек -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.5c.9 6 3.6 8.7 9.6 9.6-6 .9-8.7 3.6-9.6 9.6-.9-6-3.6-8.7-9.6-9.6 6-.9 8.7-3.6 9.6-9.6Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5M12 17h7"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3.5-4 3.5h-1.5a2 2 0 0 0-1.4 3.4c.5.5.4 2.1-2.1 2.1Z"/><path d="M7.5 11h.01M10 7.5h.01M14 7.5h.01M16.5 11h.01"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="13" rx="4"/><path d="M9 7 7.5 4.5M15 7l1.5-2.5M3 13h5M16 13h5M4 19l4-2M20 19l-4-2M4 8l4 1.5M20 8l-4 1.5M12 10v7"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.1 7 9.7 4-1.6 7-5.1 7-9.7V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L6 21"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c4 0 5 10 9 10h5M17 4l3 3-3 3M3 17h3c1.5 0 2.6-1.4 3.6-3M14 8.5c.8-1 1.7-1.5 3-1.5h3M17 14l3 3-3 3"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17.5h6M12 3v1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM16 10h2a3 3 0 0 1 0 6h-2M7 3v2M11 3v2M15 3v2M3 21h15"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ИИ / веб — на главную">
+        <span class="brand-mark"><svg class="icon-fill" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+        <span class="brand-text">ии<span>/</span>веб</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Основная навигация">
+        <a class="nav-link" href="#capabilities">Возможности</a>
+        <a class="nav-link" href="#workflow">Процесс</a>
+        <a class="nav-link" href="#lab">Промпт-лаб</a>
+        <a class="nav-link" href="#tools">Инструменты</a>
+        <a class="nav-link" href="#myths">Мифы</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить на светлую тему" title="Светлая тема">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <a class="btn btn--primary btn--small header-cta" href="#lab">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Открыть меню">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#capabilities"><span>01</span> Возможности</a>
+        <a href="#workflow"><span>02</span> Процесс</a>
+        <a href="#lab"><span>03</span> Промпт-лаборатория</a>
+        <a href="#tools"><span>04</span> Инструменты</a>
+        <a href="#myths"><span>05</span> Мифы и практика</a>
+        <a href="#faq"><span>06</span> Вопросы</a>
+        <a href="cheatsheet.html"><span>PDF</span> Шпаргалка на одну страницу</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb--lime"></span>
+        <span class="orb orb--blue"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Интерактивный гид <span class="eyebrow-sep">/</span> 2026</p>
+          <h1 class="hero-title reveal" style="--delay:.06s">
+            <span class="hero-title-line"><span class="hero-accent">ИИ</span> в веб-</span>
+            <span class="hero-title-line">разработке<svg class="title-spark icon-fill" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+          </h1>
+          <p class="hero-lead reveal" style="--delay:.12s">Разбираем без магии, где нейросети действительно помогают: придумывают концепции, пишут код, находят баги и ускоряют запуск. <strong>Без волшебных промптов — только понятные сценарии и рабочие приёмы.</strong></p>
+          <div class="hero-actions reveal" style="--delay:.18s">
+            <a class="btn btn--primary btn--lg" href="#capabilities">С чего начать <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#lab">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></a>
+          </div>
+          <dl class="hero-stats reveal" style="--delay:.24s">
+            <div class="stat"><dt>рабочих сценариев</dt><dd><span data-count="8">8</span></dd></div>
+            <div class="stat"><dt>этапов процесса</dt><dd><span data-count="5">5</span></dd></div>
+            <div class="stat"><dt>инструментов в подборке</dt><dd><span data-count="12">12</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay:.16s" role="img" aria-label="Анимация: ИИ по промпту пишет код лендинга для кофейни, а справа собирается предпросмотр страницы">
+          <span class="visual-orbit" aria-hidden="true"></span>
+
+          <div class="prompt-bubble" aria-hidden="true">
+            <span class="prompt-badge"><svg class="icon-fill"><use href="#i-spark"></use></svg></span>
+            <div class="prompt-text">
+              <span class="prompt-label">Промпт</span>
+              <p>Собери лендинг для кофейни: тёмная тема, крупный заголовок, меню и форма брони</p>
+            </div>
+          </div>
+
+          <div class="editor" id="heroEditor" aria-hidden="true">
+            <div class="editor-bar">
+              <span class="editor-dots"><i></i><i></i><i></i></span>
+              <span class="editor-tab"><svg class="icon"><use href="#i-code"></use></svg> hero.tsx</span>
+              <span class="ai-badge"><i class="pulse-dot"></i><span id="aiBadgeText">ИИ пишет</span></span>
+            </div>
+            <div class="editor-body">
+              <div class="line-numbers" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span></div>
+              <pre class="code" id="heroCode"></pre>
+            </div>
+            <div class="editor-status">
+              <span class="status-left"><i class="status-dot"></i><span id="heroStatus">Анализирую задачу</span></span>
+              <span class="status-right">React · CSS · A11y</span>
+            </div>
+          </div>
+
+          <div class="preview-card" id="previewCard" aria-hidden="true">
+            <div class="preview-bar">
+              <span class="preview-dots"><i></i><i></i><i></i></span>
+              <span class="preview-url">coffee.studio</span>
+              <span class="preview-live" id="previewLive"><i></i><span>сборка</span></span>
+            </div>
+            <div class="preview-site" id="previewSite">
+              <div class="pv-nav"><span class="pv-logo"><svg class="icon"><use href="#i-coffee"></use></svg></span><span class="pv-links"><i></i><i></i><i></i></span></div>
+              <div class="pv-hero">
+                <div class="pv-copy">
+                  <span class="pv-badge pv-el" data-pv="badge">Новое меню</span>
+                  <p class="pv-title pv-el" data-pv="title">Кофе, который будит город</p>
+                  <p class="pv-text pv-el" data-pv="text">Обжарка по четвергам. Уютно. Вкусно.</p>
+                  <span class="pv-btn pv-el" data-pv="button">Забронировать стол <svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+                </div>
+                <div class="pv-art"><span class="pv-art-circle"><svg class="icon"><use href="#i-coffee"></use></svg></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg><span>Доступность проверена</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Идея</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Бриф</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Прототип</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Дизайн</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Код</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Тесты</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Релиз</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Рост</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+        </div>
+        <div class="ticker-group">
+          <span>Идея</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Бриф</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Прототип</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Дизайн</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Код</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Тесты</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Релиз</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+          <span>Рост</span><svg class="icon-fill"><use href="#i-spark"></use></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPABILITIES -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-num">01</span> Возможности</p>
+            <h2 class="section-title">Не магия, а <span class="accent-text">рабочие сценарии</span></h2>
+          </div>
+          <p class="section-lead">ИИ полезен там, где есть понятная задача и критерий «готово». Вот восемь мест в разработке сайта, где он уже экономит время команде.</p>
+        </header>
+
+        <div class="filter-row reveal">
+          <div class="chips" role="group" aria-label="Фильтр сценариев по направлению">
+            <button class="chip is-active" type="button" data-cap-filter="all" aria-pressed="true">Все <span>8</span></button>
+            <button class="chip" type="button" data-cap-filter="design" aria-pressed="false">Дизайн <span>2</span></button>
+            <button class="chip" type="button" data-cap-filter="code" aria-pressed="false">Код <span>3</span></button>
+            <button class="chip" type="button" data-cap-filter="content" aria-pressed="false">Контент и рост <span>3</span></button>
+          </div>
+          <p class="filter-note">Показано: <span id="capCount">8</span> из 8</p>
+        </div>
+
+        <div class="bento" id="capGrid">
+          <!-- 01 -->
+          <article class="cap-card cap-card--a tone-lime reveal" data-cat="design">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout"></use></svg></span>
+              <span class="cap-meta"><span class="cap-cat">Дизайн</span><span class="cap-num">01</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Прототипы и UI-концепты</h3>
+              <p>Опишите продукт словами — ИИ предложит несколько вариантов структуры, сеток и настроения. Дизайнер выбирает направление и доводит его до ума.</p>
+            </div>
+            <div class="viz viz--mock" aria-hidden="true">
+              <div class="mock-window">
+                <div class="mock-top"><i></i><i></i><i></i><span>variant_02.fig</span></div>
+                <div class="mock-canvas">
+                  <div class="mock-hero"><span class="sk sk--w70"></span><span class="sk sk--w45"></span><span class="sk sk--btn"></span></div>
+                  <div class="mock-tile mock-tile--lime"></div>
+                  <div class="mock-tile mock-tile--dark"></div>
+                </div>
+                <div class="mock-swatches"><i></i><i></i><i></i><i></i><span>palette / 04</span></div>
+              </div>
+            </div>
+            <div class="cap-foot">
+              <span class="cap-hint">3 концепции за один запрос</span>
+              <button class="cap-link" type="button" data-role="designer" data-task="concept" data-sample="concept">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="cap-card cap-card--b tone-blue reveal" data-cat="code" style="--delay:.06s">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+              <span class="cap-meta"><span class="cap-cat">Код</span><span class="cap-num">02</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Вёрстка и компоненты</h3>
+              <p>ИИ пишет разметку и стили по описанию или скриншоту: от кнопки до целой страницы. Главное — задать стек, структуру и ограничения.</p>
+            </div>
+            <div class="viz viz--code" aria-hidden="true">
+              <div class="mini-code">
+                <div class="mini-code-head"><span>button.tsx</span><span>сгенерировано ИИ</span></div>
+                <pre><code><span class="tok-kw">export const</span> <span class="tok-fn">Button</span> <span class="tok-p">= () =&gt; (</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">className</span><span class="tok-p">=</span><span class="tok-str">"btn"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-txt">Оставить заявку</span>
+  <span class="tok-tag">&lt;/button&gt;</span>
+<span class="tok-p">);</span></code></pre>
+              </div>
+            </div>
+            <div class="cap-foot">
+              <span class="cap-hint">код по описанию или скриншоту</span>
+              <button class="cap-link" type="button" data-role="frontend" data-task="component" data-sample="component">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="cap-card cap-card--compact cap-card--c tone-blue reveal" data-cat="code">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-bug"></use></svg></span>
+              <span class="cap-meta"><span class="cap-num">03</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Ревью и отладка</h3>
+              <p>Находит опечатки, подозрительные места и объясняет ошибки простыми словами. Предлагает исправление — проверить его всё равно нужно вам.</p>
+            </div>
+            <div class="cap-foot">
+              <button class="cap-link" type="button" data-role="frontend" data-task="bug" data-sample="bug">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="cap-card cap-card--compact cap-card--d tone-coral reveal" data-cat="content" style="--delay:.05s">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+              <span class="cap-meta"><span class="cap-num">04</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Тексты и микрокопия</h3>
+              <p>Заголовки, описания, подписи к кнопкам и SEO-метатеги. ИИ быстро выдаёт черновики, а редактор добавляет голос бренда и смысл.</p>
+            </div>
+            <div class="cap-foot">
+              <button class="cap-link" type="button" data-role="copywriter" data-task="text" data-sample="text">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="cap-card cap-card--compact cap-card--e tone-blue reveal" data-cat="code" style="--delay:.1s">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+              <span class="cap-meta"><span class="cap-num">05</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Тесты и QA</h3>
+              <p>Составляет тест-кейсы, пишет автотесты и напоминает о крайних случаях, которые легко упустить, когда всё «работает у меня локально».</p>
+            </div>
+            <div class="cap-foot">
+              <button class="cap-link" type="button" data-role="qa" data-task="tests" data-sample="tests">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="cap-card cap-card--compact cap-card--f tone-coral reveal" data-cat="content" style="--delay:.15s">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg></span>
+              <span class="cap-meta"><span class="cap-num">06</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Документация и брифы</h3>
+              <p>Собирает README, описания к API и понятные брифы из разрозненных заметок команды. Хорошо структурирует то, что вы и так знаете.</p>
+            </div>
+            <div class="cap-foot">
+              <button class="cap-link" type="button" data-role="copywriter" data-task="docs" data-sample="docs">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="cap-card cap-card--g tone-coral reveal" data-cat="content">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+              <span class="cap-meta"><span class="cap-cat">Контент и рост</span><span class="cap-num">07</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Аналитика и рост</h3>
+              <p>Помогает сегментировать аудиторию, формулировать гипотезы A/B-тестов и переводить сухие метрики на язык действий. Решение о запуске — за вами.</p>
+            </div>
+            <div class="viz viz--chart" aria-hidden="true">
+              <div class="chart-head"><span>гипотеза A / B</span><span class="chart-pill">+12% к заявке</span></div>
+              <div class="chart-bars">
+                <i style="height:36%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:66%"></i><i class="is-hot" style="height:92%"></i>
+              </div>
+              <div class="chart-foot"><span>неделя 1</span><span>неделя 2</span><span>неделя 3</span><span>неделя 4</span></div>
+            </div>
+            <div class="cap-foot">
+              <span class="cap-hint">от сырых цифр — к гипотезам</span>
+              <button class="cap-link" type="button" data-role="analyst" data-task="growth" data-sample="growth">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="cap-card cap-card--h tone-lime reveal" data-cat="design" style="--delay:.06s">
+            <div class="cap-top">
+              <span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+              <span class="cap-meta"><span class="cap-cat">Дизайн</span><span class="cap-num">08</span></span>
+            </div>
+            <div class="cap-body">
+              <h3>Визуальный контент</h3>
+              <p>Иллюстрации, баннеры, фоны и иконки для концептов и черновиков. Экономит часы на поиске референсов, но требует проверки лицензий и вкуса.</p>
+            </div>
+            <div class="viz viz--mosaic" aria-hidden="true">
+              <span class="mosaic-tile mosaic-tile--lime"><svg class="icon"><use href="#i-image"></use></svg></span>
+              <span class="mosaic-tile mosaic-tile--ink"><svg class="icon"><use href="#i-palette"></use></svg></span>
+              <span class="mosaic-tile mosaic-tile--coral"><svg class="icon"><use href="#i-layers"></use></svg></span>
+              <span class="mosaic-tile mosaic-tile--blue"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+            </div>
+            <div class="cap-foot">
+              <span class="cap-hint">иконки, баннеры, фоны</span>
+              <button class="cap-link" type="button" data-role="designer" data-task="visual" data-sample="visual">Собрать промпт <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="section section--soft" id="workflow">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-num">02</span> Процесс</p>
+            <h2 class="section-title">Пять этапов — и в каждом есть место ИИ</h2>
+          </div>
+          <p class="section-lead">Нейросеть — не автопилот, а внимательный напарник. Посмотрите, что на каждом шаге она берёт на себя, а что остаётся за человеком.</p>
+        </header>
+
+        <div class="workflow-panel reveal">
+          <div class="workflow-nav" role="tablist" aria-label="Этапы разработки" aria-orientation="vertical">
+            <button class="wf-tab is-active" type="button" role="tab" id="wf-tab-1" aria-controls="wf-panel-1" aria-selected="true" tabindex="0">
+              <span class="wf-tab-num">01</span>
+              <span class="wf-tab-text"><b>Исследование</b><small>бриф, конкуренты, структура</small></span>
+              <svg class="icon wf-tab-icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+            </button>
+            <button class="wf-tab" type="button" role="tab" id="wf-tab-2" aria-controls="wf-panel-2" aria-selected="false" tabindex="-1">
+              <span class="wf-tab-num">02</span>
+              <span class="wf-tab-text"><b>Прототип и дизайн</b><small>концепции, сетки, тексты</small></span>
+              <svg class="icon wf-tab-icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+            </button>
+            <button class="wf-tab" type="button" role="tab" id="wf-tab-3" aria-controls="wf-panel-3" aria-selected="false" tabindex="-1">
+              <span class="wf-tab-num">03</span>
+              <span class="wf-tab-text"><b>Разработка</b><small>компоненты, стили, API</small></span>
+              <svg class="icon wf-tab-icon" aria-hidden="true"><use href="#i-code"></use></svg>
+            </button>
+            <button class="wf-tab" type="button" role="tab" id="wf-tab-4" aria-controls="wf-panel-4" aria-selected="false" tabindex="-1">
+              <span class="wf-tab-num">04</span>
+              <span class="wf-tab-text"><b>Тестирование</b><small>тест-кейсы, баги, доступность</small></span>
+              <svg class="icon wf-tab-icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+            </button>
+            <button class="wf-tab" type="button" role="tab" id="wf-tab-5" aria-controls="wf-panel-5" aria-selected="false" tabindex="-1">
+              <span class="wf-tab-num">05</span>
+              <span class="wf-tab-text"><b>Запуск и рост</b><small>метрики, гипотезы, SEO</small></span>
+              <svg class="icon wf-tab-icon" aria-hidden="true"><use href="#i-rocket"></use></svg>
+            </button>
+          </div>
+
+          <div class="workflow-stage">
+            <!-- STEP 1 -->
+            <div class="wf-panel is-active" id="wf-panel-1" role="tabpanel" aria-labelledby="wf-tab-1" tabindex="0">
+              <div class="wf-head">
+                <span class="wf-icon tone-lime"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg></span>
+                <div><p class="wf-eyebrow">Этап 01 · Артефакт: бриф и карта сайта</p><h3>Исследование и брифинг</h3></div>
+              </div>
+              <p class="wf-summary">ИИ помогает превратить поток мыслей заказчика в структуру: суммирует требования, разбирает конкурентов и подсказывает, какие вопросы задать до старта.</p>
+              <div class="wf-columns">
+                <div class="wf-col">
+                  <h4><i class="dot dot--lime"></i> Что делает ИИ</h4>
+                  <ul class="wf-list">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Суммирует ТЗ, звонки и переписку в короткий бриф</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Собирает карту конкурентов и типовые блоки лендинга</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Предлагает структуру страниц и список уточняющих вопросов</span></li>
+                  </ul>
+                </div>
+                <div class="wf-col">
+                  <h4><i class="dot dot--coral"></i> Что решает человек</h4>
+                  <ul class="wf-list wf-list--human">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Проверяет факты и цифры из ответов модели</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Общается с заказчиком и выбирает приоритеты</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Фиксирует цель сайта и метрику успеха</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="wf-prompt">
+                <div class="wf-prompt-head"><span class="wf-prompt-label"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Промпт для старта</span><button class="copy-btn" type="button" data-copy-target="wfPrompt1"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Копировать</span></button></div>
+                <p id="wfPrompt1">Ты — продакт-аналитик. Вот краткое описание продукта: [вставьте описание]. Сформулируй 5 вопросов, которые нужно задать до старта, и предложи структуру лендинга из 5–7 блоков с целью каждого блока.</p>
+              </div>
+              <div class="wf-tags"><span class="wf-tags-label">Инструменты</span><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Perplexity</span></div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="wf-panel" id="wf-panel-2" role="tabpanel" aria-labelledby="wf-tab-2" tabindex="0" hidden>
+              <div class="wf-head">
+                <span class="wf-icon tone-lime"><svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg></span>
+                <div><p class="wf-eyebrow">Этап 02 · Артефакт: прототип и мудборд</p><h3>Прототип и дизайн</h3></div>
+              </div>
+              <p class="wf-summary">На старте ИИ быстро генерирует несколько направлений, чтобы было от чего оттолкнуться. Дальше в дело вступает вкус дизайнера и знание аудитории.</p>
+              <div class="wf-columns">
+                <div class="wf-col">
+                  <h4><i class="dot dot--lime"></i> Что делает ИИ</h4>
+                  <ul class="wf-list">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Предлагает 3 концепции первого экрана и палитры</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Генерирует черновые тексты и подписи к кнопкам</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Собирает мудборд и варианты иллюстраций</span></li>
+                  </ul>
+                </div>
+                <div class="wf-col">
+                  <h4><i class="dot dot--coral"></i> Что решает человек</h4>
+                  <ul class="wf-list wf-list--human">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Выбирает направление и отсекает шаблонные решения</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Продумывает сценарии пользователя и иерархию</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Проверяет контраст, лицензии и доступность</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="wf-prompt">
+                <div class="wf-prompt-head"><span class="wf-prompt-label"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Промпт для старта</span><button class="copy-btn" type="button" data-copy-target="wfPrompt2"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Копировать</span></button></div>
+                <p id="wfPrompt2">Ты — UI/UX-дизайнер. Опиши три концепции лендинга для сервиса доставки завтраков: настроение, палитру, шрифтовую пару, структуру первого экрана и главный призыв к действию. Одна концепция — смелая, вторая — минималистичная, третья — премиальная.</p>
+              </div>
+              <div class="wf-tags"><span class="wf-tags-label">Инструменты</span><span class="tag">Figma AI</span><span class="tag">v0</span><span class="tag">Midjourney</span></div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="wf-panel" id="wf-panel-3" role="tabpanel" aria-labelledby="wf-tab-3" tabindex="0" hidden>
+              <div class="wf-head">
+                <span class="wf-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+                <div><p class="wf-eyebrow">Этап 03 · Артефакт: рабочие компоненты</p><h3>Разработка</h3></div>
+              </div>
+              <p class="wf-summary">Здесь ИИ экономит больше всего времени: пишет типовые компоненты, стили и запросы к API, объясняет незнакомый код и помогает с рефакторингом.</p>
+              <div class="wf-columns">
+                <div class="wf-col">
+                  <h4><i class="dot dot--lime"></i> Что делает ИИ</h4>
+                  <ul class="wf-list">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Пишет компоненты, стили и адаптивную вёрстку</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Объясняет чужой код и предлагает рефакторинг</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Помогает с запросами к API и типами данных</span></li>
+                  </ul>
+                </div>
+                <div class="wf-col">
+                  <h4><i class="dot dot--coral"></i> Что решает человек</h4>
+                  <ul class="wf-list wf-list--human">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Задаёт архитектуру и границы ответственности</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Читает каждый дифф и запускает код у себя</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Отвечает за безопасность и производительность</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="wf-prompt">
+                <div class="wf-prompt-head"><span class="wf-prompt-label"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Промпт для старта</span><button class="copy-btn" type="button" data-copy-target="wfPrompt3"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Копировать</span></button></div>
+                <p id="wfPrompt3">Ты — senior frontend-разработчик. Сверстай компонент карточки товара на React и CSS Modules: адаптивность от 360px, состояния hover и focus-visible, семантическая разметка. Не используй сторонние библиотеки. Сначала короткий план, затем код.</p>
+              </div>
+              <div class="wf-tags"><span class="wf-tags-label">Инструменты</span><span class="tag">Cursor</span><span class="tag">GitHub Copilot</span><span class="tag">Claude</span></div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="wf-panel" id="wf-panel-4" role="tabpanel" aria-labelledby="wf-tab-4" tabindex="0" hidden>
+              <div class="wf-head">
+                <span class="wf-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+                <div><p class="wf-eyebrow">Этап 04 · Артефакт: тесты и список рисков</p><h3>Тестирование</h3></div>
+              </div>
+              <p class="wf-summary">ИИ хорошо придумывает, что может пойти не так. Он составляет тест-кейсы, пишет автотесты и подсказывает крайние случаи, о которых не подумал автор кода.</p>
+              <div class="wf-columns">
+                <div class="wf-col">
+                  <h4><i class="dot dot--lime"></i> Что делает ИИ</h4>
+                  <ul class="wf-list">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Придумывает позитивные и негативные тест-кейсы</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Пишет unit- и e2e-тесты по описанию логики</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Находит проблемы доступности и подсказывает фиксы</span></li>
+                  </ul>
+                </div>
+                <div class="wf-col">
+                  <h4><i class="dot dot--coral"></i> Что решает человек</h4>
+                  <ul class="wf-list wf-list--human">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Проверяет, что тесты проверяют именно то, что нужно</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Тестирует на реальных устройствах и в браузерах</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Принимает решение о готовности к релизу</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="wf-prompt">
+                <div class="wf-prompt-head"><span class="wf-prompt-label"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Промпт для старта</span><button class="copy-btn" type="button" data-copy-target="wfPrompt4"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Копировать</span></button></div>
+                <p id="wfPrompt4">Ты — QA-инженер. Вот функция оформления заказа: [вставьте код]. Перечисли крайние случаи, которые нужно проверить, и напиши тесты на Vitest. Отдельно отметь, какие проверки нельзя автоматизировать и почему.</p>
+              </div>
+              <div class="wf-tags"><span class="wf-tags-label">Инструменты</span><span class="tag">ChatGPT</span><span class="tag">Cursor</span><span class="tag">Playwright</span></div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="wf-panel" id="wf-panel-5" role="tabpanel" aria-labelledby="wf-tab-5" tabindex="0" hidden>
+              <div class="wf-head">
+                <span class="wf-icon tone-lime"><svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg></span>
+                <div><p class="wf-eyebrow">Этап 05 · Артефакт: план улучшений</p><h3>Запуск и рост</h3></div>
+              </div>
+              <p class="wf-summary">После релиза ИИ помогает читать отзывы и метрики, замечать закономерности и придумывать гипотезы. Но проверяются гипотезы только на реальных пользователях.</p>
+              <div class="wf-columns">
+                <div class="wf-col">
+                  <h4><i class="dot dot--lime"></i> Что делает ИИ</h4>
+                  <ul class="wf-list">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Суммирует отзывы и выделяет повторяющиеся боли</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Предлагает гипотезы и метрики для A/B-тестов</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Помогает с SEO-текстами, метатегами и документацией</span></li>
+                  </ul>
+                </div>
+                <div class="wf-col">
+                  <h4><i class="dot dot--coral"></i> Что решает человек</h4>
+                  <ul class="wf-list wf-list--human">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Проверяет выводы на данных, а не на правдоподобных историях</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Общается с пользователями и смотрит записи сессий</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Решает, какие изменения вообще стоит внедрять</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="wf-prompt">
+                <div class="wf-prompt-head"><span class="wf-prompt-label"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Промпт для старта</span><button class="copy-btn" type="button" data-copy-target="wfPrompt5"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Копировать</span></button></div>
+                <p id="wfPrompt5">Ты — продуктовый аналитик. Вот метрики лендинга за две недели: [вставьте цифры]. Назови три гипотезы для A/B-теста, объясни, какую метрику улучшает каждая, и укажи минимальный срок проверки.</p>
+              </div>
+              <div class="wf-tags"><span class="wf-tags-label">Инструменты</span><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Perplexity</span></div>
+            </div>
+
+            <div class="wf-controls">
+              <span class="wf-progress-label">Шаг <b id="wfCurrent">1</b> из 5</span>
+              <div class="wf-progress" aria-hidden="true"><i id="wfProgressBar"></i></div>
+              <div class="wf-arrows">
+                <button class="wf-arrow" id="wfPrev" type="button" aria-label="Предыдущий этап" disabled><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                <button class="wf-arrow" id="wfNext" type="button" aria-label="Следующий этап"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPT LAB -->
+    <section class="section section--lab" id="lab">
+      <div class="container">
+        <div class="lab-panel reveal">
+          <header class="lab-head">
+            <div>
+              <p class="section-kicker section-kicker--dark"><span class="kicker-num">03</span> Промпт-лаборатория</p>
+              <h2 class="section-title">Хороший промпт —<br>половина результата</h2>
+            </div>
+            <p class="lab-lead">Соберите задачу по частям: роль, контекст, требования и формат ответа. Готовый промпт можно скопировать и сразу использовать в любом чат-боте.</p>
+          </header>
+
+          <div class="lab-grid">
+            <form class="lab-form" id="promptForm" novalidate>
+              <div class="field-row">
+                <label class="field" for="labRole">
+                  <span class="field-label">01 · Роль</span>
+                  <span class="select-wrap">
+                    <select id="labRole" name="role">
+                      <option value="frontend">Frontend-разработчик</option>
+                      <option value="designer">UI/UX-дизайнер</option>
+                      <option value="qa">QA-инженер</option>
+                      <option value="copywriter">Копирайтер и редактор</option>
+                      <option value="analyst">Продакт-аналитик</option>
+                    </select>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                  </span>
+                </label>
+                <label class="field" for="labTask">
+                  <span class="field-label">02 · Задача</span>
+                  <span class="select-wrap">
+                    <select id="labTask" name="task">
+                      <option value="component">Сверстать компонент</option>
+                      <option value="concept">Придумать концепцию</option>
+                      <option value="text">Написать текст</option>
+                      <option value="bug">Найти баг</option>
+                      <option value="tests">Спроектировать тесты</option>
+                      <option value="a11y">Проверить доступность</option>
+                      <option value="growth">Улучшить метрики</option>
+                      <option value="docs">Собрать документацию</option>
+                      <option value="visual">Придумать визуал</option>
+                    </select>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="labContext">03 · Контекст проекта <em>необязательно</em></label>
+                <div class="textarea-wrap">
+                  <textarea id="labContext" name="context" rows="3" maxlength="300" placeholder="Например: лендинг для студии йоги, спокойный визуал, запись на первое занятие…"></textarea>
+                  <span class="field-counter"><span id="contextCount">0</span> / 300</span>
+                </div>
+              </div>
+
+              <fieldset class="toggles">
+                <legend class="field-label">04 · Добавить в промпт</legend>
+                <label class="toggle">
+                  <input type="checkbox" id="optChecks" checked>
+                  <span class="toggle-ui"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  <span>Критерии приёмки</span>
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="optPlan" checked>
+                  <span class="toggle-ui"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  <span>План до результата</span>
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="optQuestions" checked>
+                  <span class="toggle-ui"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  <span>Уточняющие вопросы</span>
+                </label>
+              </fieldset>
+
+              <div class="lab-actions">
+                <button class="btn btn--dark" type="submit" id="buildPrompt"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> Собрать промпт</button>
+                <button class="btn btn--outline-dark" type="button" id="randomPrompt"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"></use></svg> Удивить</button>
+              </div>
+            </form>
+
+            <div class="console">
+              <div class="console-bar">
+                <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="console-title"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> prompt.txt</span>
+                <span class="console-count"><span id="promptChars">0</span> симв.</span>
+                <button class="console-copy" type="button" id="copyPrompt"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Копировать</span></button>
+              </div>
+              <div class="console-body" id="promptOutput" tabindex="0" aria-live="polite" aria-label="Сгенерированный промпт"></div>
+              <div class="console-foot">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> Роль → контекст → требования → формат</span>
+                <span id="promptBadge">готов к работе</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section section--soft" id="tools">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-num">04</span> Инструменты</p>
+            <h2 class="section-title">Карта инструментов: от идеи до релиза</h2>
+          </div>
+          <p class="section-lead">Не нужно пробовать всё сразу. Выберите один инструмент под свою задачу — и дайте ему реальное дело, а не абстрактный тест.</p>
+        </header>
+
+        <div class="filter-row reveal">
+          <div class="chips" role="group" aria-label="Фильтр инструментов по категории">
+            <button class="chip is-active" type="button" data-tool-filter="all" aria-pressed="true">Все <span>12</span></button>
+            <button class="chip" type="button" data-tool-filter="code" aria-pressed="false">Код и прототипы <span>6</span></button>
+            <button class="chip" type="button" data-tool-filter="design" aria-pressed="false">Дизайн и медиа <span>5</span></button>
+            <button class="chip" type="button" data-tool-filter="text" aria-pressed="false">Текст и исследование <span>4</span></button>
+          </div>
+          <p class="filter-note">Показано: <span id="toolCount">12</span> из 12</p>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid">
+          <a class="tool-card reveal" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" data-cat="code text">
+            <div class="tool-top"><span class="tool-mark tool-mark--lime">GPT</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>ChatGPT</h3><p>Универсальный помощник для брифов, текстов, объяснения кода и мозговых штурмов.</p></div>
+            <div class="tool-foot"><span class="tag">Код</span><span class="tag">Текст</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://claude.ai" target="_blank" rel="noopener noreferrer" data-cat="code text" style="--delay:.04s">
+            <div class="tool-top"><span class="tool-mark tool-mark--coral">Cl</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Claude</h3><p>Силён в работе с длинным контекстом: ревью больших файлов, ТЗ и документация.</p></div>
+            <div class="tool-foot"><span class="tag">Код</span><span class="tag">Текст</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://cursor.com" target="_blank" rel="noopener noreferrer" data-cat="code" style="--delay:.08s">
+            <div class="tool-top"><span class="tool-mark tool-mark--blue">Cu</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Cursor</h3><p>AI-редактор кода: правки сразу в проекте, от отдельного компонента до рефакторинга.</p></div>
+            <div class="tool-foot"><span class="tag">Код</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer" data-cat="code" style="--delay:.12s">
+            <div class="tool-top"><span class="tool-mark tool-mark--violet">CP</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>GitHub Copilot</h3><p>Автодополнение кода в IDE: подсказывает следующие строки и ускоряет рутину.</p></div>
+            <div class="tool-foot"><span class="tag">Код</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://v0.app" target="_blank" rel="noopener noreferrer" data-cat="code design">
+            <div class="tool-top"><span class="tool-mark tool-mark--ink">v0</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>v0</h3><p>Быстрые прототипы интерфейсов на React и Tailwind из текстового описания.</p></div>
+            <div class="tool-foot"><span class="tag">Код</span><span class="tag">Дизайн</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://www.figma.com/ai/" target="_blank" rel="noopener noreferrer" data-cat="design" style="--delay:.04s">
+            <div class="tool-top"><span class="tool-mark tool-mark--coral">Fi</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Figma AI</h3><p>Черновики экранов, тексты и поиск по макетам прямо внутри рабочего файла.</p></div>
+            <div class="tool-foot"><span class="tag">Дизайн</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer" data-cat="design" style="--delay:.08s">
+            <div class="tool-top"><span class="tool-mark tool-mark--blue">Mj</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Midjourney</h3><p>Иллюстрации, баннеры и мудборды для концептов и презентаций идей.</p></div>
+            <div class="tool-foot"><span class="tag">Дизайн</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://runwayml.com" target="_blank" rel="noopener noreferrer" data-cat="design" style="--delay:.12s">
+            <div class="tool-top"><span class="tool-mark tool-mark--violet">Rw</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Runway</h3><p>Видео и анимации: короткие промо-ролики, динамичные фоны и раскадровки.</p></div>
+            <div class="tool-foot"><span class="tag">Дизайн</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" data-cat="text">
+            <div class="tool-top"><span class="tool-mark tool-mark--lime">Px</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Perplexity</h3><p>Поиск и исследование со ссылками на источники: рынок, конкуренты, тренды.</p></div>
+            <div class="tool-foot"><span class="tag">Текст</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer" data-cat="text" style="--delay:.04s">
+            <div class="tool-top"><span class="tool-mark tool-mark--ink">No</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Notion AI</h3><p>Заметки, брифы и база знаний команды: помогает собрать мысли в одном месте.</p></div>
+            <div class="tool-foot"><span class="tag">Текст</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" data-cat="design" style="--delay:.08s">
+            <div class="tool-top"><span class="tool-mark tool-mark--coral">El</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>ElevenLabs</h3><p>Озвучка и голос для видео, подкастов и интерактивных прототипов.</p></div>
+            <div class="tool-foot"><span class="tag">Медиа</span></div>
+          </a>
+          <a class="tool-card reveal" href="https://windsurf.com" target="_blank" rel="noopener noreferrer" data-cat="code" style="--delay:.12s">
+            <div class="tool-top"><span class="tool-mark tool-mark--blue">Ws</span><span class="tool-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <div class="tool-body"><h3>Windsurf</h3><p>AI-редактор кода с агентом, который понимает контекст всего проекта.</p></div>
+            <div class="tool-foot"><span class="tag">Код</span></div>
+          </a>
+        </div>
+
+        <p class="tools-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Названия и метки принадлежат их владельцам. Ссылки ведут на официальные сайты, подборка не является рекламой. Возможности сервисов меняются — проверяйте актуальные тарифы и условия.</span></p>
+      </div>
+    </section>
+
+    <!-- MYTHS -->
+    <section class="section" id="myths">
+      <div class="container myths-layout">
+        <div class="myths-intro reveal">
+          <p class="section-kicker"><span class="kicker-num">05</span> Мифы и практика</p>
+          <h2 class="section-title">Что ИИ <span class="accent-text">не сделает</span> за вас</h2>
+          <p class="section-lead">Он ускоряет черновики и рутину, но не берёт на себя ответственность. Вот четыре мифа, из-за которых команды разочаровываются в инструментах.</p>
+
+          <div class="rules-card">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg> Кодекс работы с ИИ</h3>
+            <ul class="rules-list">
+              <li><span>01</span><p><b>Проверяйте всё.</b> Код, факты, цифры и ссылки: ответ модели — черновик, а не истина.</p></li>
+              <li><span>02</span><p><b>Не сливайте секреты.</b> Токены, пароли и персональные данные — только в согласованном контуре.</p></li>
+              <li><span>03</span><p><b>Смотрите на лицензии.</b> У сгенерированных кода, текстов и картинок бывают ограничения.</p></li>
+              <li><span>04</span><p><b>Решение — за человеком.</b> ИИ предлагает варианты, а отвечает за продукт команда.</p></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="myths-list">
+          <article class="myth is-open reveal">
+            <button class="myth-toggle" type="button" aria-expanded="true" aria-controls="myth1">
+              <span class="myth-num">Миф 01</span>
+              <span class="myth-title">ИИ скоро заменит разработчиков</span>
+              <span class="myth-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="myth-body" id="myth1" aria-hidden="false">
+              <div class="myth-inner">
+                <p>Модели действительно берут на себя шаблонный код, вёрстку и рутину. Но они не отвечают за архитектуру, безопасность и результат перед пользователем.</p>
+                <p class="myth-verdict"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span><b>Реальность:</b> ценность смещается от «писать код» к «понимать, что и зачем строить». Быстрее становится тот, кто умеет ставить задачу и проверять результат.</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="myth reveal" style="--delay:.05s">
+            <button class="myth-toggle" type="button" aria-expanded="false" aria-controls="myth2">
+              <span class="myth-num">Миф 02</span>
+              <span class="myth-title">ИИ пишет идеальный код с первого раза</span>
+              <span class="myth-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="myth-body" id="myth2" aria-hidden="true">
+              <div class="myth-inner">
+                <p>Иногда результат впечатляет. Но модель может уверенно выдумать несуществующий метод, пропустить крайний случай или сломать соседний сценарий.</p>
+                <p class="myth-verdict"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span><b>Реальность:</b> относитесь к ответу как к работе старательного стажёра — читайте диффы, запускайте тесты и проверяйте граничные условия.</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="myth reveal" style="--delay:.1s">
+            <button class="myth-toggle" type="button" aria-expanded="false" aria-controls="myth3">
+              <span class="myth-num">Миф 03</span>
+              <span class="myth-title">Всё решает волшебный промпт</span>
+              <span class="myth-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="myth-body" id="myth3" aria-hidden="true">
+              <div class="myth-inner">
+                <p>Секретной фразы не существует. Работает другое: ясная цель, контекст, ограничения, примеры и несколько итераций.</p>
+                <p class="myth-verdict"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span><b>Реальность:</b> если ответ слабый — уточните вводные, покажите пример или попросите модель сначала пересказать задачу своими словами.</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="myth reveal" style="--delay:.15s">
+            <button class="myth-toggle" type="button" aria-expanded="false" aria-controls="myth4">
+              <span class="myth-num">Миф 04</span>
+              <span class="myth-title">В ИИ можно загрузить что угодно</span>
+              <span class="myth-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="myth-body" id="myth4" aria-hidden="true">
+              <div class="myth-inner">
+                <p>Ключи API, пароли, персональные данные клиентов и закрытые документы не должны попадать в сторонние сервисы без согласования.</p>
+                <p class="myth-verdict"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span><b>Реальность:</b> проверяйте настройки приватности и правила компании. Для чувствительных данных используйте согласованные корпоративные контуры.</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft section--faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <p class="section-kicker"><span class="kicker-num">06</span> Вопросы</p>
+          <h2 class="section-title">Коротко о главном</h2>
+          <p class="section-lead">Если вы только начинаете встраивать ИИ в работу, начните с этих ответов.</p>
+          <a class="faq-sheet-link" href="cheatsheet.html">Шпаргалка на одну страницу <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        </div>
+
+        <div class="faq-list reveal">
+          <article class="faq-item is-open">
+            <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq1">
+              <span>С чего начать, если я никогда не использовал ИИ в работе?</span>
+              <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="faq-a" id="faq1" aria-hidden="false">
+              <div class="faq-a-inner"><p>Выберите одну повторяющуюся задачу: черновик текста, объяснение чужого кода или список тест-кейсов. Сформулируйте роль, контекст и ограничения по шаблону из промпт-лаборатории и сравните результат с тем, как сделали бы сами. Через пару итераций станет ясно, где инструмент реально экономит время.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq2">
+              <span>ИИ действительно ускоряет разработку?</span>
+              <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="faq-a" id="faq2" aria-hidden="true">
+              <div class="faq-a-inner"><p>На черновиках, шаблонах и рутине — обычно да. Но часть выигрыша съедает проверка результата, поэтому эффект зависит от задачи и опыта. Измеряйте на своих сценариях: сколько времени ушло «до» и «после» с учётом ревью и правок.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq3">
+              <span>Можно ли использовать код и картинки из ИИ в коммерческих проектах?</span>
+              <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="faq-a" id="faq3" aria-hidden="true">
+              <div class="faq-a-inner"><p>Это зависит от конкретного сервиса, тарифа и типа контента. Проверьте условия использования и лицензию инструмента, а для критичных ассетов и кода зафиксируйте источник. Ответственность перед заказчиком всё равно несёт команда.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq4">
+              <span>Что нельзя доверять ИИ?</span>
+              <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="faq-a" id="faq4" aria-hidden="true">
+              <div class="faq-a-inner"><p>Финальные решения по безопасности, работу с секретами и персональными данными, юридически значимые тексты и факты без проверки. Модель может ошибаться и делать уверенные, но неверные утверждения.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq5">
+              <span>Нужно ли учить промпт-инжиниринг?</span>
+              <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="faq-a" id="faq5" aria-hidden="true">
+              <div class="faq-a-inner"><p>Специальная профессия для большинства задач не нужна. Достаточно базовой структуры «роль → задача → контекст → требования → формат ответа» и привычки уточнять и перепроверять. Всё остальное — практика.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq6">
+              <span>Заменит ли ИИ дизайнера или копирайтера?</span>
+              <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            </button>
+            <div class="faq-a" id="faq6" aria-hidden="true">
+              <div class="faq-a-inner"><p>Скорее изменит набор задач. Рутинную часть он возьмёт на себя, а востребованнее станут вкус, стратегия, умение ставить задачу и доводить сырой черновик до продукта.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section--cta" id="start">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-content">
+            <p class="section-kicker section-kicker--light"><span class="kicker-num">07</span> Попробовать</p>
+            <h2 class="cta-title">Начните с одной задачи.<br><span>Прямо сейчас.</span></h2>
+            <p class="cta-lead">Соберите промпт в лаборатории или откройте шпаргалку с главными правилами — и примените ИИ на следующем рабочем шаге.</p>
+            <div class="cta-actions">
+              <a class="btn btn--primary btn--lg" href="#lab"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> Собрать промпт</a>
+              <a class="btn btn--ghost-light btn--lg" href="cheatsheet.html">Открыть шпаргалку <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+          <div class="cta-art" aria-hidden="true">
+            <span class="cta-ring"></span>
+            <span class="cta-star cta-star--1"><svg class="icon-fill"><use href="#i-spark"></use></svg></span>
+            <span class="cta-star cta-star--2"><svg class="icon-fill"><use href="#i-spark"></use></svg></span>
+            <div class="cta-window">
+              <div class="cta-window-bar"><i></i><i></i><i></i><span>prompt.txt</span></div>
+              <div class="cta-window-body">
+                <p><span class="cw-muted">// роль + контекст + цель</span></p>
+                <p><span class="cw-kw">Ты</span> — senior frontend.</p>
+                <p><span class="cw-kw">Задача</span> — собрать лендинг.</p>
+                <p><span class="cw-kw">Контекст</span> — кофейня у дома.</p>
+                <p><span class="cw-lime">→ черновик за минуты</span></p>
+                <p><span class="cw-lime">→ проверка за вами</span><span class="cw-caret"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="ИИ / веб — наверх">
+          <span class="brand-mark"><svg class="icon-fill" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+          <span class="brand-text">ии<span>/</span>веб</span>
+        </a>
+        <p>Интерактивный гид о том, как ИИ встраивается в разработку сайтов — от первой идеи до роста продукта.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="#capabilities">Возможности</a></li>
+          <li><a href="#workflow">Процесс</a></li>
+          <li><a href="#lab">Промпт-лаборатория</a></li>
+          <li><a href="#tools">Инструменты</a></li>
+          <li><a href="#myths">Мифы и практика</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Полезное</h3>
+        <ul>
+          <li><a href="cheatsheet.html">Шпаргалка</a></li>
+          <li><a href="qr.html">QR-код сайта</a></li>
+          <li><a href="#faq">Частые вопросы</a></li>
+          <li><a href="#start">С чего начать</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> ИИ / веб. Учебный интерактивный проект.</p>
+      <p class="footer-note">ИИ может ошибаться — проверяйте код, факты и цифры.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span id="toastText"></span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
